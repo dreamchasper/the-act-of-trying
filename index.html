@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Act of Trying</title>
+<meta name="claude:search" content="An artist's showcase site for a surrealist miniature sculpture called The Act of Trying. It opens on an old CRT television that types short narration lines, flashes into the title, then slides away to reveal a photo of the miniature bedroom diorama with glowing points; tapping one opens a short explanation of that detail. Separate pages explain the concept and show behind-the-scenes development. Dark textured wall, glowing static screen, typewriter lettering.">
+<link rel="stylesheet" href="css/assets.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<main id="intro">
+  <button class="skip" id="skip">Skip</button>
+  <div id="tv" tabindex="0" role="button" aria-label="Television screen. Click or press Enter to continue.">
+    <div class="spill"></div>
+    <div class="tvimg"></div>
+    <div class="screen off" id="screen">
+      <canvas id="noise" width="180" height="135"></canvas>
+      <div class="scan"></div>
+      <div class="roll"></div>
+      <div class="glow"></div>
+      <div id="txt" aria-live="polite"><div><span id="t"></span><span class="caret"></span></div></div>
+      <span class="hint" id="hint">click to continue</span>
+    </div>
+    <div class="halo"></div>
+    <div class="shield"></div>
+  </div>
+</main>
+
+<section id="home" aria-label="The Act of Trying">
+  <nav id="nav">
+    <a href="#home" data-v="home" class="to-home"><span data-lang="en">Home</span><span data-lang="ms">Laman Utama</span></a>
+    <a href="#concept" data-v="concept"><span data-lang="en">The Concept</span><span data-lang="ms">Konsep</span></a>
+    <a href="#behind-the-scenes" data-v="behind-the-scenes"><span data-lang="en">Behind The Scenes</span><span data-lang="ms">Di Sebalik Tabir</span></a>
+    <button class="lang" id="lang" type="button"></button>
+  </nav>
+  <p class="ai-note" data-lang="ms">Terjemahan Bahasa Melayu ini dibuat dengan bantuan AI kerana ia bukan bahasa ibunda saya. Harap maaf jika ada kesilapan.</p>
+
+  <!-- HOME: the diorama -->
+  <div class="view work" id="v-home">
+    <div class="frame rise" id="frame">
+      <div class="pan" id="pan">
+        <div class="photo" id="photo" role="img" aria-label="Work-in-progress photo of the miniature bedroom diorama: a white faceless figure on a bed reaching forward, wire vines climbing the wall to photographs, a certificate and a clock, shelves of books, a bedside table with a laptop, and an empty lightbox compartment on the right."></div>
+        <div class="spot"></div>
+        <div id="pts"></div>
+      </div>
+      <span class="tag"><span data-lang="en">Work in progress</span><span data-lang="ms">Masih dalam pembikinan</span></span>
+    </div>
+    <div class="rise late">
+      <p class="lead"><span data-lang="en">Tap a glowing point, or pick a detail below, to look closer.</span><span data-lang="ms">Sentuh titik yang bercahaya, atau pilih butiran di bawah, untuk melihat dengan lebih dekat.</span></p>
+      <ul class="list" id="list"></ul>
+    </div>
+  </div>
+
+  <!-- THE CONCEPT -->
+  <article class="view page" id="v-concept" hidden>
+    <div data-lang="en">
+    <h1>The Concept</h1>
+    <p class="intro">A surreal miniature bedroom about the distance between wanting to do something and finding the ability to actually do it.</p>
+
+    <h2>Where it comes from</h2>
+    <p><i>The Act of Trying</i> explores the struggle of wanting to move forward in life while feeling held back by internal obstacles. It is inspired by the experience of depression, and by how hard it can become to manage ordinary, everyday responsibilities.</p>
+
+    <h2>The room</h2>
+    <p>At the centre of the diorama, a faceless figure lies on a bed. It tries to lift its upper body while reaching towards a distant light. Black, thorn-like wires grow out of its chest and spread across its body, the bed and the bedroom wall, slowly entangling the objects around the room.</p>
+    <p>The room is full of everyday belongings and unfinished activities: books, an opened laptop, an opened journal, undone laundry. They hint at interrupted routines, postponed responsibilities and tasks left undone. Next to them hang family photographs, a certificate, medals and a clock. Together they make a personal space filled with things that matter, but that have become difficult to attend to.</p>
+
+    <h2>The bed and the light</h2>
+    <p>The bed is a familiar, comfortable place that can sometimes be hard to leave. Still, it isn&rsquo;t the bed that traps the figure. The vines are the internal struggles that make moving forward feel so difficult.</p>
+    <p>On the right side of the diorama sits a separate lightbox holding the light source. Its glow spills into the bedroom: an unnamed goal, a hope, something the figure still wants to reach.</p>
+
+    <h2>Look and atmosphere</h2>
+    <p>Surrealism-inspired and symbolic, built as a contemporary mixed-media miniature. The mood is dark, dreamlike, intimate and psychologically tense. A recognisable bedroom meets a few things that feel slightly wrong: the unnatural growth of the black vines and the isolated glow of the lightbox.</p>
+    <p>The white figure, dark bedding, grey walls and black wire pull against each other, and the light becomes the one bright point in an otherwise muted room. It is meant to feel personal and dreamlike, not chaotic or horror-like.</p>
+
+    <h2>What it says</h2>
+    <p>The piece lives in the space between wanting to move forward and feeling unable to. The unfinished tasks and neglected routines show how internal struggles reach into ordinary life; the vines make those obstacles visible; the reaching figure is the desire that keeps going anyway.</p>
+    <p>It doesn&rsquo;t try to show depression as one universal experience. It offers one interpretation of how internal difficulties can change a person&rsquo;s relationship with their surroundings, responsibilities and hopes. It shows neither victory nor defeat, only the effort.</p>
+
+    <blockquote>Even when progress is slow or difficult to recognise, the act of trying still matters.</blockquote>
+
+    <div class="next">
+      <a href="#home" data-v="home">&larr; Explore the diorama</a>
+      <a href="#behind-the-scenes" data-v="behind-the-scenes">Behind The Scenes &rarr;</a>
+    </div>
+    </div>
+    <div data-lang="ms">
+    <h1>Konsep</h1>
+    <p class="intro">Sebuah bilik tidur miniatur bergaya surealis tentang jarak antara mahu melakukan sesuatu dan mampu benar-benar melakukannya.</p>
+
+    <h2>Dari mana ia bermula</h2>
+    <p><i>The Act of Trying</i> meneroka perjuangan untuk terus melangkah ke hadapan dalam hidup sambil berasa dihalang oleh rintangan dalaman. Karya ini diilhamkan oleh pengalaman kemurungan, dan betapa sukarnya menguruskan tanggungjawab harian yang biasa.</p>
+
+    <h2>Bilik itu</h2>
+    <p>Di tengah-tengah diorama, satu figura tanpa wajah berbaring di atas katil. Ia cuba mengangkat bahagian atas badannya sambil menghulurkan tangan ke arah cahaya yang jauh. Wayar hitam seperti duri tumbuh dari dadanya lalu merebak ke badannya, katil dan dinding bilik, perlahan-lahan membelit objek-objek di sekelilingnya.</p>
+    <p>Bilik itu dipenuhi barang harian dan aktiviti yang belum selesai: buku, komputer riba yang terbuka, jurnal yang terbuka dan pakaian yang belum diuruskan. Semuanya membayangkan rutin yang terganggu, tanggungjawab yang ditangguhkan dan tugasan yang terbiar. Di sebelahnya tergantung gambar keluarga, sijil, pingat dan jam. Bersama-sama, ia membentuk ruang peribadi yang penuh dengan perkara yang penting, tetapi kini sukar untuk diberi perhatian.</p>
+
+    <h2>Katil dan cahaya</h2>
+    <p>Katil ialah tempat yang biasa dan selesa, yang kadang-kadang sukar untuk ditinggalkan. Namun, bukan katil yang memerangkap figura itu. Sulur-sulur itulah perjuangan dalaman yang membuatkan langkah ke hadapan terasa begitu sukar.</p>
+    <p>Di sebelah kanan diorama terdapat kotak lampu berasingan yang menempatkan sumber cahaya. Cahayanya masuk ke dalam bilik tidur: satu matlamat yang tidak dinamakan, satu harapan, sesuatu yang masih ingin dicapai oleh figura itu.</p>
+
+    <h2>Rupa dan suasana</h2>
+    <p>Diilhamkan oleh surealisme dan sarat dengan simbolisme, karya ini dibina sebagai karya miniatur media campuran kontemporari. Suasananya gelap, seperti mimpi, intim dan tegang dari segi psikologi. Bilik tidur yang mudah dikenali bertemu dengan beberapa perkara yang terasa sedikit janggal: pertumbuhan sulur hitam yang luar biasa dan cahaya kotak lampu yang terasing.</p>
+    <p>Figura putih, cadar gelap, dinding kelabu dan wayar hitam saling bertentangan, dan cahaya menjadi satu-satunya titik terang dalam bilik yang suram. Ia bertujuan untuk terasa peribadi dan seperti mimpi, bukan huru-hara atau menyeramkan.</p>
+
+    <h2>Apa yang ingin disampaikan</h2>
+    <p>Karya ini berada di ruang antara keinginan untuk melangkah ke hadapan dan perasaan tidak mampu melakukannya. Tugasan yang belum selesai dan rutin yang terabai menunjukkan bagaimana perjuangan dalaman meresap ke dalam kehidupan seharian; sulur-sulur itu menjadikan rintangan tersebut kelihatan; figura yang menghulurkan tangan ialah keinginan yang tetap bertahan.</p>
+    <p>Karya ini tidak cuba menggambarkan kemurungan sebagai satu pengalaman yang sama bagi semua orang. Ia menawarkan satu tafsiran tentang bagaimana kesukaran dalaman boleh mengubah hubungan seseorang dengan persekitaran, tanggungjawab dan harapannya. Ia tidak menunjukkan kemenangan atau kekalahan, hanya usaha.</p>
+
+    <blockquote>Walaupun kemajuan perlahan atau sukar untuk dilihat, usaha untuk mencuba tetap bermakna.</blockquote>
+
+    <div class="next">
+      <a href="#home" data-v="home">&larr; Terokai diorama</a>
+      <a href="#behind-the-scenes" data-v="behind-the-scenes">Di Sebalik Tabir &rarr;</a>
+    </div>
+    </div>
+  </article>
+
+  <!-- BEHIND THE SCENES -->
+  <article class="view page" id="v-behind-the-scenes" hidden>
+    <div data-lang="en">
+    <h1>Behind The Scenes</h1>
+
+    <!-- To add the video: put the YouTube video ID in data-youtube, e.g. data-youtube="dQw4w9WgXcQ" -->
+    <div class="video" id="video" data-youtube="" data-video>
+      <span>Video coming soon</span>
+    </div>
+
+    <p class="intro sub">A mixed-media miniature diorama: paper sculpture, craft wire, fabric, cardboard-based structures and an illuminated lightbox.</p>
+
+    <ol class="stages">
+      <li>
+        <h2>Concept development</h2>
+        <p>It began with the feeling of being held back while wanting to move forward. Several directions were explored, including a flat relief, a close-up of a reaching hand and a bedroom diorama.</p>
+        <p>The bedroom was chosen because it could tell the story through both the figure and the room around it.</p>
+      </li>
+      <li>
+        <h2>The diorama structure</h2>
+        <p>Cardboard or foam board forms the floor, back wall and side panels of an open-front room, viewed mainly from the front. A separate compartment on the right becomes the lightbox.</p>
+      </li>
+      <li>
+        <h2>Furnishings and details</h2>
+        <p>Miniature furniture and belongings fill the room: the bed, bedside table, shelves, books, clock, photographs and more. Everyday details such as an opened laptop, an opened journal and piles of undone laundry carry the theme into the figure&rsquo;s living space.</p>
+      </li>
+      <li>
+        <h2>The figure</h2>
+        <p>The faceless figure is shaped from paper-based materials, lying face down with its upper torso slightly raised. One arm holds it up and the other reaches for the light. The pose is about effort, not rest.</p>
+      </li>
+      <li>
+        <h2>The vines</h2>
+        <p>Black craft wire is bent into irregular, thorn-like branches. They start at the chest and torso, wrap parts of the body, then spread across the bed and climb the wall. They are dense enough to feel restricting, but never hide the figure or its reaching hand.</p>
+      </li>
+      <li>
+        <h2>Lighting</h2>
+        <p>A small LED sits inside the lightbox, possibly behind a diffuser to soften it into an atmospheric glow. It is placed so it stays visually connected to the outstretched hand.</p>
+      </li>
+      <li>
+        <h2>Final assembly</h2>
+        <p>Everything is brought together and adjusted so the figure stays the main focal point, followed by the light and then the spreading vines. The last refinements are about posture, wire placement, object arrangement, lighting, stability and atmosphere.</p>
+      </li>
+    </ol>
+
+    <p class="status">The photo on the home page shows a work-in-progress draft of the diorama.</p>
+
+    <div class="next">
+      <a href="#concept" data-v="concept">&larr; The Concept</a>
+      <a href="#home" data-v="home">Explore the diorama &rarr;</a>
+    </div>
+    </div>
+    <div data-lang="ms">
+    <h1>Di Sebalik Tabir</h1>
+    <div class="video" data-video>
+      <span>Video akan menyusul</span>
+    </div>
+
+    <p class="intro sub">Sebuah diorama miniatur media campuran: arca kertas, wayar kraf, fabrik, struktur berasaskan kadbod dan kotak lampu yang bercahaya.</p>
+
+    <ol class="stages">
+      <li>
+        <h2>Pembangunan konsep</h2>
+        <p>Ia bermula dengan perasaan dihalang ketika ingin melangkah ke hadapan. Beberapa hala tuju telah diterokai, termasuk relief rata, gambaran dekat tangan yang menggapai dan diorama bilik tidur.</p>
+        <p>Bilik tidur dipilih kerana ia dapat menyampaikan cerita melalui figura dan juga bilik di sekelilingnya.</p>
+      </li>
+      <li>
+        <h2>Struktur diorama</h2>
+        <p>Kadbod atau papan busa membentuk lantai, dinding belakang dan panel sisi sebuah bilik yang terbuka di bahagian hadapan, yang dilihat terutamanya dari depan. Satu ruang berasingan di sebelah kanan dijadikan kotak lampu.</p>
+      </li>
+      <li>
+        <h2>Perabot dan butiran</h2>
+        <p>Perabot dan barang miniatur mengisi bilik: katil, meja sisi katil, rak, buku, jam, gambar dan banyak lagi. Butiran harian seperti komputer riba yang terbuka, jurnal yang terbuka dan timbunan pakaian yang belum diuruskan membawa tema ini ke dalam ruang kehidupan figura.</p>
+      </li>
+      <li>
+        <h2>Figura</h2>
+        <p>Figura tanpa wajah dibentuk daripada bahan berasaskan kertas, berbaring meniarap dengan bahagian atas badan sedikit terangkat. Satu lengan menampung badannya dan satu lagi menggapai ke arah cahaya. Posturnya tentang usaha, bukan rehat.</p>
+      </li>
+      <li>
+        <h2>Sulur</h2>
+        <p>Wayar kraf hitam dibengkokkan menjadi cabang berduri yang tidak sekata. Ia bermula dari dada dan badan, membelit sebahagian tubuh, kemudian merebak ke atas katil dan memanjat dinding. Ia cukup padat untuk terasa mengekang, tetapi tidak menyembunyikan figura atau tangannya yang menggapai.</p>
+      </li>
+      <li>
+        <h2>Pencahayaan</h2>
+        <p>Sebuah LED kecil diletakkan di dalam kotak lampu, mungkin di sebalik peresap cahaya untuk melembutkannya menjadi cahaya yang lebih bersuasana. Ia diletakkan supaya kekal berhubung secara visual dengan tangan yang dihulurkan.</p>
+      </li>
+      <li>
+        <h2>Pemasangan akhir</h2>
+        <p>Semua elemen disatukan dan dilaraskan supaya figura kekal sebagai tumpuan utama, diikuti oleh cahaya dan kemudian sulur yang merebak. Penghalusan terakhir melibatkan postur, kedudukan wayar, susunan objek, pencahayaan, kestabilan dan suasana.</p>
+      </li>
+    </ol>
+
+    <p class="status">Gambar di laman utama menunjukkan draf diorama yang masih dalam pembikinan.</p>
+
+    <div class="next">
+      <a href="#concept" data-v="concept">&larr; Konsep</a>
+      <a href="#home" data-v="home">Terokai diorama &rarr;</a>
+    </div>
+    </div>
+  </article>
+</section>
+
+<aside class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sh-title">
+  <div class="grab" id="grab"><i></i></div>
+  <div class="sh-head">
+    <h2><span class="count" id="sh-count"></span><span id="sh-title"></span></h2>
+    <button class="x" id="sh-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="sh-body" id="sh-body"></div>
+  <div class="sh-nav"><button id="sh-prev">&larr; <span data-lang="en">Previous</span><span data-lang="ms">Sebelumnya</span></button><button id="sh-next"><span data-lang="en">Next</span><span data-lang="ms">Seterusnya</span> &rarr;</button></div>
+</aside>
+
+<script src="js/script.js"></script>
+</body>
+</html>
